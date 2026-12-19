@@ -39,7 +39,7 @@ nav a:hover,nav a[aria-current]{text-decoration:underline;text-decoration-color:
 .phone::before{inset-inline-start:-7px;top:130px;height:56px;box-shadow:0 76px 0 var(--color-device-edge)}
 .phone::after{inset-inline-end:-7px;top:170px;height:90px}
 .screen{position:relative;aspect-ratio:1/2.02;border-radius:38px;overflow:hidden;background:var(--color-device)}
-.screen img{width:100%;height:100%;object-fit:cover;object-position:center top;object-view-box:inset(4.5% 0 0 0);display:block}
+.screen img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 section{padding-block:var(--space-2xl)}
 .sheet{background:var(--color-paper-2);border:1px solid var(--color-rule)}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-columns);margin-top:var(--space-xl)}
