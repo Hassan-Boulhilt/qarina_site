@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://qarina.devandrepair.com/sitemap.xml
