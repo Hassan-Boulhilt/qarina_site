@@ -12,6 +12,7 @@
   --color-ink: #2D1B4E; --color-ink-2: #46345F; --color-muted: #6B5878;
   --color-rule: #D9C29B;
   --color-accent: #9A2F12; --color-accent-ink: #FFF3E0; --color-focus: #9A2F12;
+  --color-device: #0B0B0F; --color-device-edge: #55525C; --color-device-ring: #22212A; --color-device-shadow: rgba(45,27,78,0.45);
   --font-display: "Fraunces", ui-serif, serif; --font-body: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif; --font-outlier: var(--font-body);
   --radius-card: 4px; --radius-pill: 999px; --rule-hair: 1px; --shadow-card: none;
   --tracking-display: -0.02em;

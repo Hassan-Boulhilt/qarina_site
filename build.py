@@ -104,9 +104,9 @@ def home(l,t):
     steps="".join(f'<div class="step"><h3>{a}</h3><p>{c}</p></div>' for a,c in t["steps"])
     worlds="".join(f"<li>{w}</li>" for w in t["worlds"]); pl="".join(f"<li>{x}</li>" for x in t["pro_l"])
     faq="".join(f"<div><dt>{q}</dt><dd>{a}</dd></div>" for q,a in t["faq"])
-    return f'''<main id="main"><div class="wrap"><div class="hero"><div><h1>{t["h1"]}</h1><p class="lead">{t["lead"]}</p><div class="actions">{store(l,t)}<a class="btn ghost" href="#how">{t["cta_how"]}</a></div></div><div class="phone">{im("play",0)}</div></div></div>
+    return f'''<main id="main"><div class="wrap"><div class="hero"><div><h1>{t["h1"]}</h1><p class="lead">{t["lead"]}</p><div class="actions">{store(l,t)}<a class="btn ghost" href="#how">{t["cta_how"]}</a></div></div><div class="phone"><div class="screen">{im("play",0)}</div></div></div></div>
 <section id="how"><div class="wrap"><h2>{t["how_h"]}</h2><div class="steps">{steps}</div></div></section>
-<section><div class="wrap worlds"><div class="phone">{im("majorelle",3)}</div><div><h2>{t["worlds_h"]}</h2><p style="margin-top:var(--space-lg)">{t["worlds_p"]}</p><ul>{worlds}</ul></div></div></section>
+<section><div class="wrap worlds"><div class="phone"><div class="screen">{im("majorelle",3)}</div></div><div><h2>{t["worlds_h"]}</h2><p style="margin-top:var(--space-lg)">{t["worlds_p"]}</p><ul>{worlds}</ul></div></div></section>
 <section><div class="wrap"><h2>{t["free_h"]}</h2><p style="margin-top:var(--space-lg)">{t["free_p"]}</p></div></section>
 <section><div class="wrap"><div class="sheet pro"><div><h2>{t["pro_h"]}</h2><p style="margin-top:var(--space-md)">{t["pro_p"]}</p><p style="margin-top:var(--space-lg)"><a href="{b}/pro/">{t["pro_more"]}</a></p></div><ul>{pl}</ul></div></div></section>
 <section><div class="wrap"><h2>{t["faq_h"]}</h2><dl>{faq}</dl></div></section></main>'''
