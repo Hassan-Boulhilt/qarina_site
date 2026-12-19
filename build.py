@@ -4,7 +4,7 @@ import os, shutil, html
 LIVE_STORES = False   # flip when the App Store / Play listing is live, and set links below
 APP_STORE = None      # e.g. "https://apps.apple.com/app/id6849395717"
 PLAY_STORE = None
-PRO_STORE_LIVE = False  # flip when https://devandrepair.com/store/qarina is live
+PRO_STORE_LIVE = True  # https://devandrepair.com/store/qarina is live (2026-12-19)
 STORE_URL = "https://devandrepair.com/store/qarina"
 SITE = "https://qarina.devandrepair.com"
 
