@@ -132,4 +132,15 @@ shutil.copy("style.css",out); shutil.copy("tokens.css",out); shutil.copy("base.c
 open(os.path.join(out,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
 urls=[f"{SITE}{base(l)}/{p}" for l in ORDER for p in ("","pro/","privacy/")]
 open(os.path.join(out,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{u}</loc></url>" for u in urls)+"</urlset>")
+open(os.path.join(out,"_headers"),"w").write("""/*
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: default-src 'self'; img-src 'self' data:; style-src 'self'; font-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+/img/*
+  Cache-Control: public, max-age=31536000, immutable
+""")
+open(os.path.join(out,"404.html"),"w",encoding="utf-8").write(head("en","",0,T["en"]).replace("<title>","<title>Not found. ")+chrome("en","",0,T["en"])+'<main id="main"><div class="wrap doc"><h1>404</h1><p>This page does not exist.</p><p><a href="/">Qarina</a></p></div></main>'+foot("en",T["en"]))
 print("built",len(urls),"pages")
