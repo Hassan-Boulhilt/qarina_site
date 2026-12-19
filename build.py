@@ -142,5 +142,5 @@ open(os.path.join(out,"_headers"),"w").write("""/*
 /img/*
   Cache-Control: public, max-age=31536000, immutable
 """)
-open(os.path.join(out,"404.html"),"w",encoding="utf-8").write(head("en","",0,T["en"]).replace("<title>","<title>Not found. ")+chrome("en","",0,T["en"])+'<main id="main"><div class="wrap doc"><h1>404</h1><p>This page does not exist.</p><p><a href="/">Qarina</a></p></div></main>'+foot("en",T["en"]))
+open(os.path.join(out,"404.html"),"w",encoding="utf-8").write(head("en","",0,T["en"]).replace('href="style.css"','href="/style.css"').replace('href="img/icon.png"','href="/img/icon.png"').replace("<title>","<title>Not found. ")+chrome("en","",0,T["en"])+'<main id="main"><div class="wrap doc"><h1>404</h1><p>This page does not exist.</p><p><a href="/">Qarina</a></p></div></main>'+foot("en",T["en"]))
 print("built",len(urls),"pages")
