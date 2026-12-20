@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Builds the static Qarina site: 3 languages x (home, pro, privacy). Run: python3 build.py"""
-import os, shutil, html
+"""Builds the static Qarina site: 3 languages x (home, pro, privacy, terms). Run: python3 build.py"""
+import os, re, shutil, html
 LIVE_STORES = False   # flip when the App Store / Play listing is live, and set links below
 APP_STORE = None      # e.g. "https://apps.apple.com/app/id6849395717"
 PLAY_STORE = None
@@ -31,7 +31,7 @@ T = {
      ("Buying","Web purchases are handled by Paddle on devandrepair.com, which sends the licence key to the email you give there. On iPhone, Apple handles the purchase."),
      ("Sharing","If you tap Share, the text you chose to share goes to the app you pick. Qarina does not see it."),
      ("Your choices","Delete the app and its data is gone from your device. To ask about licence data, contact us through devandrepair.com.")],
- foot="By Dev and Repair", home="Home"),
+ foot="By Dev and Repair", home="Home", nav_terms='Terms', upd='Last updated: 20 December 2026', pv_extra=[('Licence data', 'The licence service keeps the key, the email used to buy it, and the random IDs of the devices that use it. It keeps them for as long as the key is valid, so it can check the key, count devices and handle refunds.'), ('Children and ads', 'Qarina has no account, no ads and no tracking, so it collects nothing about any player, young or old.'), ('Who we are and contact', 'Qarina is made by Hassan Boulhilt, Tan-Tan, Morocco, trading as Dev and Repair. Contact: support@devandrepair.com.')], tm_h='Terms of Use', tm_lead='These terms apply when you use the Qarina app or this website, or buy Qarina Pro. By using them you agree to the terms.', tm=[('Who we are', 'Qarina is made and sold by Hassan Boulhilt, Tan-Tan, Morocco, trading as Dev and Repair. Contact: support@devandrepair.com.'), ('The game', 'Qarina is a daily logic puzzle. The free game is complete on its own. The cases, places and people are fiction, and any likeness to real people is by chance.'), ('Qarina Pro', 'Pro is optional and adds what the Pro page lists. On iPhone and iPad you buy it inside the app, through Apple, and Apple’s terms apply, including its standard licensed application end user licence agreement. On Android you buy a licence key on devandrepair.com. That purchase is handled by our reseller Paddle, the Merchant of Record, and the devandrepair.com Terms of Service apply.'), ('Licence keys', 'A key is for you only and works on up to 3 of your own devices. Do not share, resell or publish it. We may block a key that is shared, leaked, refunded or charged back. The app checks the key online from time to time and works offline between checks.'), ('Refunds', 'For a web purchase you can ask for a full refund within 14 days, as the Refund Policy on devandrepair.com explains. For an iPhone purchase, Apple handles refunds under its own rules.'), ('Your use of the app', 'Do not copy, change or reverse engineer the app, except where the law allows it, and do not try to bypass or disturb the licence system. The app, its texts, designs and cases are protected by copyright. A purchase gives you the right to use the app, not to own it.'), ('Warranty and liability', 'We work to keep Qarina reliable, but it is provided as it is. As far as the law allows, we are not liable for indirect losses, and our total liability is limited to the amount you paid in the last 12 months. Nothing here limits the rights you have by law as a consumer.'), ('Changes and law', 'We may update these terms. The date at the top shows the latest version. These terms are governed by the law of Morocco. This does not remove the protection of the mandatory consumer law of the country where you live.'), ('Contact', 'Questions about these terms: support@devandrepair.com.')]),
 "fr": dict(dir="ltr", name="Français", title="Qarina : une énigme policière logique par jour",
  desc="Une énigme logique policière par jour. Lisez les indices, remplissez la grille, démasquez le coupable. Sans compte, sans publicité.",
  nav_how="Comment ça marche", nav_pro="Pro", nav_priv="Confidentialité", skip="Aller au contenu",
@@ -54,7 +54,7 @@ T = {
      ("L’achat","Les achats web sont gérés par Paddle sur devandrepair.com, qui envoie la clé à l’adresse e-mail que vous y indiquez. Sur iPhone, Apple gère l’achat."),
      ("Le partage","Si vous touchez Partager, le texte choisi va vers l’app que vous sélectionnez. Qarina ne le voit pas."),
      ("Vos choix","Supprimez l’app et ses données disparaissent de votre appareil. Pour une question sur les données de licence, contactez-nous via devandrepair.com.")],
- foot="Par Dev and Repair", home="Accueil"),
+ foot="Par Dev and Repair", home="Accueil", nav_terms='Conditions', upd='Dernière mise à jour : 20 décembre 2026', pv_extra=[('Données de licence', 'Le service de licences conserve la clé, l’e-mail utilisé pour l’acheter et les identifiants aléatoires des appareils qui l’utilisent. Il les garde tant que la clé est valide, pour vérifier la clé, compter les appareils et traiter les remboursements.'), ('Enfants et publicité', 'Qarina n’a ni compte, ni publicité, ni suivi : elle ne collecte rien sur aucun joueur, jeune ou adulte.'), ('Qui nous sommes et contact', 'Qarina est créée par Hassan Boulhilt, Tan-Tan, Maroc, sous le nom Dev and Repair. Contact : support@devandrepair.com.')], tm_h='Conditions d’utilisation', tm_lead='Ces conditions s’appliquent quand vous utilisez l’app Qarina ou ce site, ou achetez Qarina Pro. En les utilisant, vous acceptez ces conditions.', tm=[('Qui nous sommes', 'Qarina est créée et vendue par Hassan Boulhilt, Tan-Tan, Maroc, sous le nom Dev and Repair. Contact : support@devandrepair.com.'), ('Le jeu', 'Qarina est une énigme logique quotidienne. Le jeu gratuit est complet. Les affaires, les lieux et les personnages sont fictifs, et toute ressemblance avec des personnes réelles est fortuite.'), ('Qarina Pro', 'Pro est facultatif et ajoute ce que la page Pro énumère. Sur iPhone et iPad, vous l’achetez dans l’app, via Apple, et les conditions d’Apple s’appliquent, y compris son contrat de licence standard d’application sous licence. Sur Android, vous achetez une clé de licence sur devandrepair.com. Cet achat est géré par notre revendeur Paddle, le Merchant of Record, et les Conditions d’utilisation de devandrepair.com s’appliquent.'), ('Clés de licence', 'Une clé est personnelle et fonctionne sur 3 de vos appareils au maximum. Ne la partagez pas, ne la revendez pas, ne la publiez pas. Nous pouvons bloquer une clé partagée, divulguée, remboursée ou contestée auprès de la banque. L’app vérifie la clé en ligne de temps en temps et fonctionne hors ligne entre deux vérifications.'), ('Remboursements', 'Pour un achat sur le web, vous pouvez demander un remboursement complet dans les 14 jours, comme l’explique la Politique de remboursement de devandrepair.com. Pour un achat sur iPhone, Apple gère les remboursements selon ses propres règles.'), ('Votre usage de l’app', 'Ne copiez pas, ne modifiez pas et ne désassemblez pas l’app, sauf dans les limites permises par la loi, et n’essayez pas de contourner ou de perturber le système de licences. L’app, ses textes, ses visuels et ses affaires sont protégés par le droit d’auteur. Un achat vous donne le droit d’utiliser l’app, pas d’en devenir propriétaire.'), ('Garantie et responsabilité', 'Nous faisons de notre mieux pour que Qarina soit fiable, mais elle est fournie en l’état. Dans la mesure permise par la loi, nous ne sommes pas responsables des pertes indirectes, et notre responsabilité totale est limitée au montant que vous avez payé au cours des 12 derniers mois. Rien ici ne limite les droits que la loi vous donne en tant que consommateur.'), ('Modifications et droit applicable', 'Nous pouvons mettre à jour ces conditions. La date en haut indique la dernière version. Elles sont régies par le droit marocain. Cela ne supprime pas la protection du droit de la consommation impératif du pays où vous vivez.'), ('Contact', 'Questions sur ces conditions : support@devandrepair.com.')]),
 "ar": dict(dir="rtl", name="العربية", title="قرينة: لغز جريمة منطقي كل يوم",
  desc="لغز جريمة منطقي واحد كل يوم. اقرأ الأدلة، علّم الشبكة، واكشف الجاني. بلا حساب وبلا إعلانات.",
  nav_how="كيف تعمل", nav_pro="برو", nav_priv="الخصوصية", skip="انتقل إلى المحتوى",
@@ -77,7 +77,7 @@ T = {
      ("الشراء","تتولى Paddle عمليات الشراء من الموقع عبر devandrepair.com، وتُرسل مفتاح الترخيص إلى البريد الذي تدخله هناك. وعلى آيفون تتولى Apple الشراء."),
      ("المشاركة","إذا ضغطت «شارك» ينتقل النص الذي اخترته إلى التطبيق الذي تحدده. ولا تراه قرينة."),
      ("خياراتك","احذف التطبيق فتُحذف بياناته من جهازك. للاستفسار عن بيانات الترخيص تواصل معنا عبر devandrepair.com.")],
- foot="من Dev and Repair", home="الرئيسية"),
+ foot="من Dev and Repair", home="الرئيسية", nav_terms='الشروط', upd='آخر تحديث: 20 ديسمبر 2026', pv_extra=[('بيانات الترخيص', 'تحتفظ خدمة التراخيص بالمفتاح والبريد الإلكتروني المستخدم في شرائه ومعرّفات الأجهزة العشوائية التي تستخدمه. وتبقيها ما دام المفتاح صالحًا، للتحقق من المفتاح وعدّ الأجهزة ومعالجة طلبات الاسترداد.'), ('الأطفال والإعلانات', 'لا حساب في قرينة ولا إعلانات ولا تتبّع، فهي لا تجمع شيئًا عن أي لاعب، صغيرًا كان أو كبيرًا.'), ('من نحن والتواصل', 'قرينة من تطوير حسن بولحيط، طانطان، المغرب، باسم Dev and Repair. للتواصل: support@devandrepair.com.')], tm_h='شروط الاستخدام', tm_lead='تنطبق هذه الشروط عند استخدامك تطبيق قرينة أو هذا الموقع، أو عند شراء قرينة برو. باستخدامها فإنك توافق على هذه الشروط.', tm=[('من نحن', 'قرينة من تطوير وبيع حسن بولحيط، طانطان، المغرب، باسم Dev and Repair. للتواصل: support@devandrepair.com.'), ('اللعبة', 'قرينة لغز منطقي يومي. واللعبة المجانية كاملة بذاتها. القضايا والأماكن والشخصيات من وحي الخيال، وأي تشابه مع أشخاص حقيقيين محض صدفة.'), ('قرينة برو', 'برو اختياري ويضيف ما تذكره صفحة برو. على آيفون وآيباد تشتريه داخل التطبيق عبر Apple وتنطبق شروط Apple، ومنها اتفاقية ترخيص المستخدم النهائي القياسية للتطبيقات المرخّصة. وعلى أندرويد تشتري مفتاح ترخيص من devandrepair.com. وتتولى هذه العملية شركة Paddle الموزّعة لدينا بصفتها التاجر المسجّل، وتنطبق شروط الخدمة على devandrepair.com.'), ('مفاتيح الترخيص', 'المفتاح لك وحدك ويعمل على 3 من أجهزتك على الأكثر. لا تشاركه ولا تعِد بيعه ولا تنشره. يجوز لنا حظر مفتاح جرى تقاسمه أو تسريبه أو استرداد ثمنه أو الاعتراض على دفعه لدى البنك. يتحقق التطبيق من المفتاح عبر الإنترنت من حين لآخر ويعمل دون إنترنت بين مرات التحقق.'), ('الاسترداد', 'في الشراء من الموقع يمكنك طلب استرداد كامل خلال 14 يومًا، كما توضح سياسة الاسترداد على devandrepair.com. أما الشراء على آيفون فتتولى Apple الاسترداد وفق قواعدها.'), ('استخدامك للتطبيق', 'لا تنسخ التطبيق ولا تعدّله ولا تفكّك شيفرته إلا في حدود ما يسمح به القانون، ولا تحاول تجاوز نظام التراخيص أو تعطيله. التطبيق ونصوصه وتصاميمه وقضاياه محمية بحقوق المؤلف. والشراء يمنحك حق استخدام التطبيق، لا ملكيته.'), ('الضمان والمسؤولية', 'نعمل على أن تبقى قرينة موثوقة، لكنها تُقدَّم كما هي. وفي حدود ما يسمح به القانون لا نتحمل مسؤولية الخسائر غير المباشرة، وتقتصر مسؤوليتنا الإجمالية على المبلغ الذي دفعته خلال آخر 12 شهرًا. ولا يقيّد أي بند هنا حقوقك القانونية بصفتك مستهلكًا.'), ('التغييرات والقانون', 'قد نحدّث هذه الشروط، ويدل التاريخ في أعلاها على آخر نسخة. تخضع الشروط لقانون المغرب. ولا ينتقص ذلك من حماية قانون المستهلك الإلزامي في بلد إقامتك.'), ('التواصل', 'للاستفسار عن هذه الشروط: support@devandrepair.com.')]),
 }
 ORDER=["en","fr","ar"]
 def base(l): return "" if l=="en" else f"/{l}"
@@ -90,10 +90,10 @@ def chrome(l,page,depth,t):
     pg=f"{page}/" if page else ""
     langs="".join(f'<a href="{base(o)}/{pg}" hreflang="{o}" lang="{o}"{" aria-current=\"true\"" if o==l else ""}>{T[o]["name"]}</a>' for o in ORDER)
     def cur(p): return ' aria-current="page"' if page==p else ""
-    return f'<header><div class="wrap"><a class="mark" href="{b}/">Qarina</a><nav aria-label="Main"><a href="{b}/#how">{t["nav_how"]}</a><a href="{b}/pro/"{cur("pro")}>{t["nav_pro"]}</a><a href="{b}/privacy/"{cur("privacy")}>{t["nav_priv"]}</a><div class="langs">{langs}</div></nav></div></header>'
+    return f'<header><div class="wrap"><a class="mark" href="{b}/">Qarina</a><nav aria-label="Main"><a href="{b}/#how">{t["nav_how"]}</a><a href="{b}/pro/"{cur("pro")}>{t["nav_pro"]}</a><a href="{b}/privacy/"{cur("privacy")}>{t["nav_priv"]}</a><a href="{b}/terms/"{cur("terms")}>{t["nav_terms"]}</a><div class="langs">{langs}</div></nav></div></header>'
 def foot(l,t):
     b=base(l)
-    return f'<footer><div class="wrap"><span>Qarina, {t["foot"]}</span><span><a href="{b}/">{t["home"]}</a> &nbsp; <a href="{b}/pro/">{t["nav_pro"]}</a> &nbsp; <a href="{b}/privacy/">{t["nav_priv"]}</a></span></div></footer></body></html>'
+    return f'<footer><div class="wrap"><span>Qarina, {t["foot"]}</span><span><a href="{b}/">{t["home"]}</a> &nbsp; <a href="{b}/pro/">{t["nav_pro"]}</a> &nbsp; <a href="{b}/privacy/">{t["nav_priv"]}</a> &nbsp; <a href="{b}/terms/">{t["nav_terms"]}</a></span></div></footer></body></html>'
 def store(l,t):
     if LIVE_STORES and (APP_STORE or PLAY_STORE):
         out="".join(f'<a class="btn" href="{u}">{n}</a>' for n,u in ((t["ios"],APP_STORE),(t["android"],PLAY_STORE)) if u)
@@ -115,22 +115,27 @@ def pro(l,t):
     btn=f'<a class="btn" href="{STORE_URL}">{t["buy"]}</a>' if PRO_STORE_LIVE else f'<span class="soon">{t["buy_soon"]}</span>'
     return f'<main id="main"><div class="wrap doc"><h1>{t["pf_h"]}</h1><p>{t["pf_lead"]}</p><h2>{t["pf_what"]}</h2><ul>{pl}</ul><h2>{t["pf_prices"]}</h2><p>{t["pf_price_p"]}</p><h2>{t["pf_how"]}</h2><p>{t["pf_how_p_ios"]}</p><p>{t["pf_how_p_web"]}</p><div class="actions">{btn}</div></div></main>'
 def priv(l,t):
-    body="".join(f"<h2>{a}</h2><p>{c}</p>" for a,c in t["pv"])
-    return f'<main id="main"><div class="wrap doc"><h1>{t["pv_h"]}</h1><p>{t["pv_lead"]}</p>{body}</div></main>'
+    body="".join(f"<h2>{a}</h2><p>{c}</p>" for a,c in t["pv"]+t["pv_extra"])
+    return f'<main id="main"><div class="wrap doc"><h1>{t["pv_h"]}</h1><p class="upd">{t["upd"]}</p><p>{t["pv_lead"]}</p>{body}</div></main>'
+def terms(l,t):
+    body="".join(f"<h2>{i}{"" if t["dir"]=="rtl" else "."} {a}</h2><p>{c}</p>" for i,(a,c) in enumerate(t["tm"],1))
+    return f'<main id="main"><div class="wrap doc"><h1>{t["tm_h"]}</h1><p class="upd">{t["upd"]}</p><p>{t["tm_lead"]}</p>{body}</div></main>'
 out="dist"; shutil.rmtree(out,ignore_errors=True); os.makedirs(out)
 for l in ORDER:
     t=T[l]
-    for page,fn in (("",home),("pro",pro),("privacy",priv)):
+    for page,fn in (("",home),("pro",pro),("privacy",priv),("terms",terms)):
         depth=(0 if l=="en" else 1)+(1 if page else 0)
         d=os.path.join(out,*(([] if l=="en" else [l])+([page] if page else [])))
         os.makedirs(d,exist_ok=True)
         doc=head(l,page,depth,t)+chrome(l,page,depth,t)+fn(l,t)+foot(l,t)
+        if l=="ar":
+            h,m=doc.split("<main",1); doc=h+"<main"+re.sub(r"(?<![\w/@.-])([\w.]*@)?(?:[\w-]+\.)*devandrepair\.com(?![\w-])",lambda x:"<bdi>"+x.group(0)+"</bdi>",m)
         if l=="fr": doc=doc.replace(" :","&nbsp;:").replace("« ","«&nbsp;").replace(" »","&nbsp;»")
         open(os.path.join(d,"index.html"),"w",encoding="utf-8").write(doc)
 for d in ("img","fonts"): shutil.copytree(d,os.path.join(out,d))
 shutil.copy("style.css",out); shutil.copy("tokens.css",out); shutil.copy("base.css",out)
 open(os.path.join(out,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-urls=[f"{SITE}{base(l)}/{p}" for l in ORDER for p in ("","pro/","privacy/")]
+urls=[f"{SITE}{base(l)}/{p}" for l in ORDER for p in ("","pro/","privacy/","terms/")]
 open(os.path.join(out,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{u}</loc></url>" for u in urls)+"</urlset>")
 open(os.path.join(out,"_headers"),"w").write("""/*
   Referrer-Policy: strict-origin-when-cross-origin

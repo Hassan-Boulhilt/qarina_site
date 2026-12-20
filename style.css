@@ -50,6 +50,7 @@ section{padding-block:var(--space-2xl)}
 .pro ul{margin:0;padding-inline-start:var(--space-lg)} .pro li{margin-bottom:var(--space-xs)}
 dl{margin:var(--space-xl) 0 0;display:grid;gap:var(--space-lg);max-width:70ch} dt{font-weight:600} dd{margin:var(--space-3xs) 0 0;color:var(--color-ink-2)}
 .doc{padding-block:var(--space-xl) var(--space-3xl)} .doc h2{font-size:var(--text-2xl);margin-top:var(--space-xl)} .doc p,.doc li{margin-top:var(--space-sm)} .doc h1{margin-bottom:var(--space-lg)}
+.doc .upd{color:var(--color-muted);font-size:var(--text-sm)}
 footer{border-top:1px solid var(--color-rule);margin-top:var(--space-2xl)}
 footer .wrap{padding-block:var(--space-xl);display:flex;justify-content:space-between;gap:var(--space-lg);flex-wrap:wrap;color:var(--color-muted)}
 footer a{color:var(--color-ink)}
