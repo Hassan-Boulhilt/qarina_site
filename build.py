@@ -81,6 +81,26 @@ T = {
 }
 ORDER=["en","fr","ar"]
 def base(l): return "" if l=="en" else f"/{l}"
+SUP={
+"en":dict(nav="Support",h="Support",lead="Need help with Qarina? Write to us and we will answer as soon as we can.",
+ sec=[("Contact us","Email support@devandrepair.com. Please tell us your device (for example iPhone 15 or Pixel 8), your system version, the language you play in, and what happened. A screenshot helps."),
+ ("I bought Pro on iPhone or iPad","Open the Pro screen in Qarina (tap any Pro feature) and choose Restore purchases. Use the same Apple account you bought with. If Pro does not come back, write to us."),
+ ("I bought a licence key on Android","Open the Pro screen in Qarina, choose I have a key, and enter the key from your email. One key works on up to 3 of your own devices. If you did not receive the email, check your spam folder, then write to us with the email you used to buy."),
+ ("Refunds","For a web purchase you can ask for a full refund within 14 days: write to us. For an iPhone purchase, ask Apple through reportaproblem.apple.com."),
+ ("Your privacy","Qarina has no account, no ads and no tracking. Read the Privacy page for the details.")]),
+"fr":dict(nav="Assistance",h="Assistance",lead="Besoin d’aide avec Qarina ? Écrivez-nous, nous répondons dès que possible.",
+ sec=[("Nous contacter","Écrivez à support@devandrepair.com. Indiquez votre appareil (par exemple iPhone 15 ou Pixel 8), la version du système, la langue de jeu et ce qui s’est passé. Une capture d’écran aide."),
+ ("J’ai acheté Pro sur iPhone ou iPad","Ouvrez l’écran Pro de Qarina (touchez une fonction Pro) et choisissez Restaurer les achats. Utilisez le même compte Apple que pour l’achat. Si Pro ne revient pas, écrivez-nous."),
+ ("J’ai acheté une clé de licence sur Android","Ouvrez l’écran Pro de Qarina, choisissez J’ai une clé et saisissez la clé reçue par e-mail. Une clé fonctionne sur 3 de vos appareils au maximum. Si vous n’avez pas reçu l’e-mail, regardez dans les courriers indésirables, puis écrivez-nous avec l’adresse utilisée pour l’achat."),
+ ("Remboursements","Pour un achat sur le web, vous pouvez demander un remboursement complet dans les 14 jours : écrivez-nous. Pour un achat sur iPhone, adressez-vous à Apple via reportaproblem.apple.com."),
+ ("Votre vie privée","Qarina n’a ni compte, ni publicité, ni suivi. Consultez la page Confidentialité pour le détail.")]),
+"ar":dict(nav="الدعم",h="الدعم",lead="هل تحتاج مساعدة في قرينة؟ راسلنا وسنرد عليك في أقرب وقت.",
+ sec=[("تواصل معنا","راسلنا على support@devandrepair.com. أخبرنا بجهازك (مثل iPhone 15 أو Pixel 8) وإصدار النظام ولغة اللعب وما حدث. ولقطة الشاشة تفيد."),
+ ("اشتريت برو على آيفون أو آيباد","افتح شاشة برو في قرينة (اضغط على أي ميزة برو) واختر استعادة المشتريات. استخدم حساب Apple نفسه الذي اشتريت به. وإن لم يعد برو فراسلنا."),
+ ("اشتريت مفتاح ترخيص على أندرويد","افتح شاشة برو في قرينة واختر لدي مفتاح، ثم أدخل المفتاح الذي وصلك بالبريد. يعمل المفتاح الواحد على 3 من أجهزتك على الأكثر. وإن لم يصلك البريد فتحقق من مجلد الرسائل غير المرغوب فيها، ثم راسلنا بالبريد الذي اشتريت به."),
+ ("الاسترداد","في الشراء من الموقع يمكنك طلب استرداد كامل خلال 14 يومًا: راسلنا. أما الشراء على آيفون فاطلبه من Apple عبر reportaproblem.apple.com."),
+ ("خصوصيتك","لا حساب في قرينة ولا إعلانات ولا تتبّع. اقرأ صفحة الخصوصية للتفاصيل.")]),
+}
 def head(l,page,depth,t):
     pre="../"*depth
     alts="".join(f'<link rel="alternate" hreflang="{o}" href="{SITE}{base(o)}/{page}">' if page else f'<link rel="alternate" hreflang="{o}" href="{SITE}{base(o)}/">' for o in ORDER)
@@ -90,10 +110,10 @@ def chrome(l,page,depth,t):
     pg=f"{page}/" if page else ""
     langs="".join(f'<a href="{base(o)}/{pg}" hreflang="{o}" lang="{o}"{" aria-current=\"true\"" if o==l else ""}>{T[o]["name"]}</a>' for o in ORDER)
     def cur(p): return ' aria-current="page"' if page==p else ""
-    return f'<header><div class="wrap"><a class="mark" href="{b}/">Qarina</a><nav aria-label="Main"><a href="{b}/#how">{t["nav_how"]}</a><a href="{b}/pro/"{cur("pro")}>{t["nav_pro"]}</a><a href="{b}/privacy/"{cur("privacy")}>{t["nav_priv"]}</a><a href="{b}/terms/"{cur("terms")}>{t["nav_terms"]}</a><div class="langs">{langs}</div></nav></div></header>'
+    return f'<header><div class="wrap"><a class="mark" href="{b}/">Qarina</a><nav aria-label="Main"><a href="{b}/#how">{t["nav_how"]}</a><a href="{b}/pro/"{cur("pro")}>{t["nav_pro"]}</a><a href="{b}/privacy/"{cur("privacy")}>{t["nav_priv"]}</a><a href="{b}/terms/"{cur("terms")}>{t["nav_terms"]}</a><a href="{b}/support/"{cur("support")}>{SUP[l]["nav"]}</a><div class="langs">{langs}</div></nav></div></header>'
 def foot(l,t):
     b=base(l)
-    return f'<footer><div class="wrap"><span>Qarina, {t["foot"]}</span><span><a href="{b}/">{t["home"]}</a> &nbsp; <a href="{b}/pro/">{t["nav_pro"]}</a> &nbsp; <a href="{b}/privacy/">{t["nav_priv"]}</a> &nbsp; <a href="{b}/terms/">{t["nav_terms"]}</a></span></div></footer></body></html>'
+    return f'<footer><div class="wrap"><span>Qarina, {t["foot"]}</span><span><a href="{b}/">{t["home"]}</a> &nbsp; <a href="{b}/pro/">{t["nav_pro"]}</a> &nbsp; <a href="{b}/privacy/">{t["nav_priv"]}</a> &nbsp; <a href="{b}/terms/">{t["nav_terms"]}</a> &nbsp; <a href="{b}/support/">{SUP[l]["nav"]}</a></span></div></footer></body></html>'
 def store(l,t):
     if LIVE_STORES and (APP_STORE or PLAY_STORE):
         out="".join(f'<a class="btn" href="{u}">{n}</a>' for n,u in ((t["ios"],APP_STORE),(t["android"],PLAY_STORE)) if u)
@@ -120,10 +140,13 @@ def priv(l,t):
 def terms(l,t):
     body="".join(f"<h2>{i}{"" if t["dir"]=="rtl" else "."} {a}</h2><p>{c}</p>" for i,(a,c) in enumerate(t["tm"],1))
     return f'<main id="main"><div class="wrap doc"><h1>{t["tm_h"]}</h1><p class="upd">{t["upd"]}</p><p>{t["tm_lead"]}</p>{body}</div></main>'
+def support(l,t):
+    u=SUP[l]; body="".join(f"<h2>{a}</h2><p>{c}</p>" for a,c in u["sec"])
+    return f'<main id="main"><div class="wrap doc"><h1>{u["h"]}</h1><p>{u["lead"]}</p>{body}</div></main>'
 out="dist"; shutil.rmtree(out,ignore_errors=True); os.makedirs(out)
 for l in ORDER:
     t=T[l]
-    for page,fn in (("",home),("pro",pro),("privacy",priv),("terms",terms)):
+    for page,fn in (("",home),("pro",pro),("privacy",priv),("terms",terms),("support",support)):
         depth=(0 if l=="en" else 1)+(1 if page else 0)
         d=os.path.join(out,*(([] if l=="en" else [l])+([page] if page else [])))
         os.makedirs(d,exist_ok=True)
@@ -135,7 +158,7 @@ for l in ORDER:
 for d in ("img","fonts"): shutil.copytree(d,os.path.join(out,d))
 shutil.copy("style.css",out); shutil.copy("tokens.css",out); shutil.copy("base.css",out)
 open(os.path.join(out,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
-urls=[f"{SITE}{base(l)}/{p}" for l in ORDER for p in ("","pro/","privacy/","terms/")]
+urls=[f"{SITE}{base(l)}/{p}" for l in ORDER for p in ("","pro/","privacy/","terms/","support/")]
 open(os.path.join(out,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+"".join(f"<url><loc>{u}</loc></url>" for u in urls)+"</urlset>")
 open(os.path.join(out,"_headers"),"w").write("""/*
   Referrer-Policy: strict-origin-when-cross-origin
