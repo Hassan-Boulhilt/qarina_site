@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Builds the static Qarina site: 3 languages x (home, pro, privacy, terms). Run: python3 build.py"""
 import os, re, shutil, html
-LIVE_STORES = False   # flip when the App Store / Play listing is live, and set links below
-APP_STORE = None      # e.g. "https://apps.apple.com/app/id6849395717"
-PLAY_STORE = None
+LIVE_STORES = True    # both listings public since 2026-12-25
+APP_STORE = "https://apps.apple.com/app/id6849395717"
+PLAY_STORE = "https://play.google.com/store/apps/details?id=com.devandrepair.qarina"
 PRO_STORE_LIVE = True  # https://devandrepair.com/store/qarina is live (2026-12-19)
 STORE_URL = "https://devandrepair.com/store/qarina"
 SITE = "https://qarina.devandrepair.com"
