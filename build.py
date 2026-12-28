@@ -101,10 +101,12 @@ SUP={
  ("الاسترداد","في الشراء من الموقع يمكنك طلب استرداد كامل خلال 14 يومًا: راسلنا. أما الشراء على آيفون فاطلبه من Apple عبر reportaproblem.apple.com."),
  ("خصوصيتك","لا حساب في قرينة ولا إعلانات ولا تتبّع. اقرأ صفحة الخصوصية للتفاصيل.")]),
 }
-def head(l,page,depth,t):
+def head(l,page,depth,t,canonical=True):
     pre="../"*depth
-    alts="".join(f'<link rel="alternate" hreflang="{o}" href="{SITE}{base(o)}/{page}">' if page else f'<link rel="alternate" hreflang="{o}" href="{SITE}{base(o)}/">' for o in ORDER)
-    return f'<!DOCTYPE html><html lang="{l}" dir="{t["dir"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(t["title"])}</title><meta name="description" content="{html.escape(t["desc"])}">{alts}<link rel="icon" href="{pre}img/icon.png"><link rel="stylesheet" href="{pre}style.css"></head><body><a class="skip" href="#main">{t["skip"]}</a>'
+    path=f"{page}/" if page else ""
+    canon=f'<link rel="canonical" href="{SITE}{base(l)}/{path}">' if canonical else ""
+    alts="".join(f'<link rel="alternate" hreflang="{o}" href="{SITE}{base(o)}/{path}">' for o in ORDER)
+    return f'<!DOCTYPE html><html lang="{l}" dir="{t["dir"]}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(t["title"])}</title><meta name="description" content="{html.escape(t["desc"])}">{canon}{alts}<link rel="icon" href="{pre}img/icon.png"><link rel="stylesheet" href="{pre}style.css"></head><body><a class="skip" href="#main">{t["skip"]}</a>'
 def chrome(l,page,depth,t):
     pre="../"*depth; b=base(l)
     pg=f"{page}/" if page else ""
@@ -170,5 +172,5 @@ open(os.path.join(out,"_headers"),"w").write("""/*
 /img/*
   Cache-Control: public, max-age=31536000, immutable
 """)
-open(os.path.join(out,"404.html"),"w",encoding="utf-8").write(head("en","",0,T["en"]).replace('href="style.css"','href="/style.css"').replace('href="img/icon.png"','href="/img/icon.png"').replace("<title>","<title>Not found. ")+chrome("en","",0,T["en"])+'<main id="main"><div class="wrap doc"><h1>404</h1><p>This page does not exist.</p><p><a href="/">Qarina</a></p></div></main>'+foot("en",T["en"]))
+open(os.path.join(out,"404.html"),"w",encoding="utf-8").write(head("en","",0,T["en"],canonical=False).replace('href="style.css"','href="/style.css"').replace('href="img/icon.png"','href="/img/icon.png"').replace("<title>","<title>Not found. ")+chrome("en","",0,T["en"])+'<main id="main"><div class="wrap doc"><h1>404</h1><p>This page does not exist.</p><p><a href="/">Qarina</a></p></div></main>'+foot("en",T["en"]))
 print("built",len(urls),"pages")
